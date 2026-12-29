@@ -335,3 +335,18 @@ tr.pending-row td {
 .stat-card.has-pending {
   border: 1px solid #e2a3a3;
 }
+.top-actions .nav-btn {
+  border: 1px solid #ffffff66;
+  border-radius: 6px;
+  padding: 8px 13px;
+}
+
+.top-actions .nav-btn:hover {
+  background: #ffffff22;
+}
+
+@media (max-width: 700px) {
+  .topbar, .top-actions {
+    flex-wrap: wrap;
+  }
+}

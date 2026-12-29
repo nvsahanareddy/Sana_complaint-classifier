@@ -152,50 +152,17 @@ function renderReports() {
   });
 }
 
-// ---------------------------------------------------------------- technicians (every technician has a dashboard)
-async function loadTechnicians() {
-  const { workers } = await api("/api/admin/workers");
-  const box = $("techTable");
-  box.replaceChildren();
-  workers.forEach((w) => {
-    const row = document.createElement("tr");
-    const nameCell = document.createElement("td");
-    const a = document.createElement("a");
-    a.href = "technician.html?id=" + w.id; a.textContent = w.name;
-    nameCell.appendChild(a); row.appendChild(nameCell);
-    addCell(row, w.category);
-    addCell(row, `${w.load} / ${w.capacity}`);
-    addCell(row, w.done);
-    const st = addCell(row, w.load >= w.capacity ? "Full" : "Available");
-    st.style.color = w.load >= w.capacity ? "#bd3030" : "#1f7a45";
-    box.appendChild(row);
-  });
-}
-
-// ---------------------------------------------------------------- users
-async function loadUsers() {
-  const data = await api("/api/admin/users");
-  const box = $("userTable");
-  box.replaceChildren();
-  if (!data.users.length) return emptyRow(box, 5, "No users found.");
-  data.users.forEach((u) => {
-    const row = document.createElement("tr");
-    addCell(row, u.id); addCell(row, u.name); addCell(row, u.email); addCell(row, u.role); addCell(row, u.created_at);
-    box.appendChild(row);
-  });
-}
-
 $("searchComplaints").addEventListener("input", () => { renderComplaints(); renderReports(); });
 
 // Changing one status can free a worker, which assigns pending work, so everything is reloaded.
 async function refreshData() {
-  await Promise.all([loadStats(), loadCategories(), loadComplaints(), loadReports(), loadTechnicians()]);
+  await Promise.all([loadStats(), loadCategories(), loadComplaints(), loadReports()]);
 }
 
 async function refreshDashboard() {
   setStatus("Loading dashboard...");
   try {
-    await Promise.all([refreshData(), loadUsers()]);
+    await refreshData();
     setStatus("Dashboard updated successfully.");
   } catch (err) {
     setStatus(err.message, true);

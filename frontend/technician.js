@@ -89,6 +89,8 @@ async function load() {
 $("refreshBtn").addEventListener("click", load);
 (async function start() {
   currentStaff = await checkStaff();
+  // An admin with no technician chosen belongs on the list page
+  if (currentStaff && currentStaff.is_admin && !TECH_ID && !currentStaff.worker_id) return location.replace("technicians.html");
   if (currentStaff) {
     $("adminDashboardLink").hidden = !currentStaff.is_admin;
     if (!TECH_ID && currentStaff.worker_id) {

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Dashboard | Smart Complaint Assistant</title>
-  <link rel="stylesheet" href="admin.css?v=3">
+  <link rel="stylesheet" href="admin.css?v=4">
 </head>
 <body>
 
@@ -14,6 +14,8 @@
       <p>Administration Panel</p>
     </div>
     <div class="top-actions">
+      <a class="nav-btn" href="users.html">Registered Users</a>
+      <a class="nav-btn" href="technician.html">Technicians</a>
       <a href="civic.html">Open Map</a>
       <span id="adminName">Admin</span>
       <button id="logout" class="logout-btn">Logout</button>
@@ -61,18 +63,6 @@
       <h2>Category Dashboards</h2>
       <p>Every category has its own department and a team of workers. Open a category to see its workers, queue and work.</p>
       <div id="categoryCards" class="cat-grid"></div>
-    </section>
-
-    <!-- One dashboard for every technician -->
-    <section class="panel">
-      <h2>Technicians</h2>
-      <p>Open a technician to see the work assigned to him or her, and the finished work.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Technician</th><th>Category</th><th>Open jobs</th><th>Completed</th><th>Availability</th></tr></thead>
-          <tbody id="techTable"><tr><td colspan="5">Loading...</td></tr></tbody>
-        </table>
-      </div>
     </section>
 
     <!-- Pending queue (extra work that has no free worker) -->
@@ -171,29 +161,6 @@
       </div>
     </section>
 
-    <!-- User management -->
-    <section class="panel">
-      <h2>Registered Users</h2>
-      <p>View registered accounts and their roles.</p>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Role</th>
-              <th>Registered On</th>
-            </tr>
-          </thead>
-          <tbody id="userTable">
-            <tr><td colspan="5">Loading users...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
     <footer>
       Smart Complaint Assistant · Admin Panel
     </footer>
@@ -210,7 +177,7 @@
   </script>
   <script src="api.js?v=4"></script>
   <script src="admin-common.js?v=4"></script>
-  <script src="admin.js?v=4"></script>
+  <script src="admin.js?v=5"></script>
   <script>
     if (typeof checkAdmin === "undefined") {
       var s = document.getElementById("status");

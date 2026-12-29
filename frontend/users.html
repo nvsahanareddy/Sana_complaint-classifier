@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registered Users | Smart Complaint Assistant</title>
+  <link rel="stylesheet" href="admin.css?v=4">
+</head>
+<body>
+
+  <header class="topbar">
+    <div>
+      <h2>Smart Complaint Assistant</h2>
+      <p>Administration Panel</p>
+    </div>
+    <div class="top-actions">
+      <a href="admin.html">Back to dashboard</a>
+      <a href="civic.html">Open Map</a>
+      <span id="adminName">Admin</span>
+      <button id="logout" class="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <h1>Registered Users</h1>
+        <p>View registered accounts and their roles.</p>
+      </div>
+      <button id="refreshBtn">Refresh Data</button>
+    </section>
+
+    <p id="status" class="status"></p>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2>Registered Users (<span id="count">0</span>)</h2>
+        <div>
+          <input id="search" type="search" placeholder="Search name or email">
+          <select id="role" aria-label="Role">
+            <option value="">All roles</option>
+            <option value="user">Citizens</option>
+            <option value="technician">Technicians</option>
+            <option value="admin">Admins</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Registered On</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="5">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Smart Complaint Assistant · Admin Panel
+    </footer>
+  </main>
+
+  <script>
+    // Logout that works even if the other scripts fail to load or the server is not answering.
+    document.getElementById("logout").addEventListener("click", function () {
+      var token = sessionStorage.getItem("token");
+      sessionStorage.removeItem("token"); sessionStorage.removeItem("user");
+      try { fetch((location.port === "8000" ? "" : "http://127.0.0.1:8000") + "/api/auth/logout", { method: "POST", headers: { Authorization: "Bearer " + token }, keepalive: true }); } catch (e) {}
+      location.href = "index.html?logout=1";
+    });
+  </script>
+  <script src="api.js?v=4"></script>
+  <script src="admin-common.js?v=4"></script>
+  <script src="users.js?v=1"></script>
+</body>
+</html>
