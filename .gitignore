@@ -50,11 +50,11 @@ backend/.venv_old/
 
 # Vector search artifacts
 backend/models/*.faiss
-
 # Temporary development scripts
 scratch_*.py
 
 # Old frontend backup
 frontend_backup_original/
+
 backend/models/*.npy
 backend/data/*.db.backup
